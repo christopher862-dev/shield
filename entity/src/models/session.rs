@@ -32,6 +32,8 @@ pub enum Relation {
         on_delete = "Cascade"
     )]
     Client,
+    #[sea_orm(has_one = "super::refresh_token::Entity")]
+    RefreshToken,
     #[sea_orm(
         belongs_to = "super::user::Entity",
         from = "Column::UserId",
@@ -45,6 +47,12 @@ pub enum Relation {
 impl Related<super::client::Entity> for Entity {
     fn to() -> RelationDef {
         Relation::Client.def()
+    }
+}
+
+impl Related<super::refresh_token::Entity> for Entity {
+    fn to() -> RelationDef {
+        Relation::RefreshToken.def()
     }
 }
 
